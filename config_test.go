@@ -186,5 +186,4 @@ func TestInitLoggerWrapperSuccess(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, logger)
 	assert.Equal(t, testLogger, logger)
-
 }

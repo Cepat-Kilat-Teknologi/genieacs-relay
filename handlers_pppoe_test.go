@@ -223,7 +223,7 @@ func TestSetPPPoECredentialsHandler_WorkerPoolFull(t *testing.T) {
 	originalPool := taskWorkerPool
 	taskWorkerPool = &workerPool{
 		workers: 0,
-		queue:   make(chan task, 0),
+		queue:   make(chan task),
 		wg:      sync.WaitGroup{},
 	}
 	t.Cleanup(func() { taskWorkerPool = originalPool })
@@ -235,7 +235,7 @@ func TestSetPPPoECredentialsHandler_WorkerPoolFull(t *testing.T) {
 	taskWorkerPool.Stop() // stop the one setupTestServer started
 	taskWorkerPool = &workerPool{
 		workers: 0,
-		queue:   make(chan task, 0),
+		queue:   make(chan task),
 		wg:      sync.WaitGroup{},
 	}
 

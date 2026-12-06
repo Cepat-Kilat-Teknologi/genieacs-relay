@@ -309,7 +309,7 @@ func TestExecuteWLANRetryLoop_AlreadyExpiredContext(t *testing.T) {
 	}
 	defer func() { deviceCacheInstance = origCache }()
 
-	// Create already-cancelled context
+	// Create already-canceled context
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel() // cancel immediately
 

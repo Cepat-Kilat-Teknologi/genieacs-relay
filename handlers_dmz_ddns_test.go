@@ -113,7 +113,7 @@ func TestSetDMZHandler_WorkerPoolFull(t *testing.T) {
 	t.Cleanup(func() { taskWorkerPool = originalPool })
 	_, router := setupTestServer(t, pppoeMockHandler())
 	taskWorkerPool.Stop()
-	taskWorkerPool = &workerPool{queue: make(chan task, 0), wg: sync.WaitGroup{}}
+	taskWorkerPool = &workerPool{queue: make(chan task), wg: sync.WaitGroup{}}
 
 	req := httptest.NewRequest(http.MethodPut,
 		"/api/v1/genieacs/dmz/"+mockDeviceIP, strings.NewReader(`{"enabled":false}`))
@@ -240,7 +240,7 @@ func TestSetDDNSHandler_WorkerPoolFull(t *testing.T) {
 	t.Cleanup(func() { taskWorkerPool = originalPool })
 	_, router := setupTestServer(t, pppoeMockHandler())
 	taskWorkerPool.Stop()
-	taskWorkerPool = &workerPool{queue: make(chan task, 0), wg: sync.WaitGroup{}}
+	taskWorkerPool = &workerPool{queue: make(chan task), wg: sync.WaitGroup{}}
 
 	req := httptest.NewRequest(http.MethodPut,
 		"/api/v1/genieacs/ddns/"+mockDeviceIP, strings.NewReader(`{"enabled":false}`))

@@ -5,7 +5,7 @@ version: "2"
 
 run:
   timeout: 5m
-  tests: false  # Skip test files
+  tests: true
 
 linters:
   default: none
@@ -20,6 +20,26 @@ linters:
       - linters:
           - lll
         source: "^//go:generate "
+      # Test files are linted, but style and strictness checks that are noisy there are skipped.
+      - path: _test\.go
+        linters:
+          - bodyclose
+          - errcheck
+          - gocritic
+          - gocyclo
+          - goconst
+          - gosec
+          - noctx
+      # Counting string literals across test files flags production code that was not flagged
+      # before tests were linted, so goconst stays off for non-test files as well.
+      - linters:
+          - goconst
+        text: "string `"
+      # Reported only once test packages are analysed; the guarded index is checked above it.
+      - path: middleware\.go
+        linters:
+          - gosec
+        text: G602
   enable:
     # Default linters
     - errcheck       # Check for unchecked errors
