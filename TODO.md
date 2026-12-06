@@ -408,7 +408,7 @@ Reference: `~/Projects/architecture-isp-app/docs/LOGGING.md`
 
 ### 6.2 golangci-lint v2 config
 - **Tasks:**
-  - [ ] Update `.golangci.yml` to v2 format (add `version: "2"`)
+  - [ ] Update `.golangci.yaml` to v2 format (add `version: "2"`)
   - [ ] Verify `make lint` passes with 0 issues
 
 ## Priority 7: Documentation
