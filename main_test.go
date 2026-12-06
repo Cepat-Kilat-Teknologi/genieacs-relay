@@ -69,7 +69,6 @@ func TestParsingErrors(t *testing.T) {
 	})
 
 	t.Run("getDHCPClients with malformed data", func(t *testing.T) {
-
 		var err error
 
 		deviceData := map[string]interface{}{"InternetGatewayDevice": map[string]interface{}{}}

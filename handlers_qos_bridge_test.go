@@ -332,7 +332,7 @@ func TestSetQoSHandler_WorkerPoolFull(t *testing.T) {
 	taskWorkerPool.Stop()
 	taskWorkerPool = &workerPool{
 		workers: 0,
-		queue:   make(chan task, 0),
+		queue:   make(chan task),
 		wg:      sync.WaitGroup{},
 	}
 
@@ -447,7 +447,7 @@ func TestSetBridgeModeHandler_WorkerPoolFull(t *testing.T) {
 	taskWorkerPool.Stop()
 	taskWorkerPool = &workerPool{
 		workers: 0,
-		queue:   make(chan task, 0),
+		queue:   make(chan task),
 		wg:      sync.WaitGroup{},
 	}
 

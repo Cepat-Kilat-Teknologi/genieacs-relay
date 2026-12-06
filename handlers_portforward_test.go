@@ -192,7 +192,7 @@ func TestSetPortForwardingHandler_WorkerPoolFull(t *testing.T) {
 	t.Cleanup(func() { taskWorkerPool = originalPool })
 	_, router := setupTestServer(t, pppoeMockHandler())
 	taskWorkerPool.Stop()
-	taskWorkerPool = &workerPool{queue: make(chan task, 0), wg: sync.WaitGroup{}}
+	taskWorkerPool = &workerPool{queue: make(chan task), wg: sync.WaitGroup{}}
 	body := `{"rules":[{"index":1,"protocol":"tcp","external_port":22,"internal_ip":"192.168.1.1","internal_port":22,"enabled":true}]}`
 	req := httptest.NewRequest(http.MethodPut,
 		"/api/v1/genieacs/port-forwarding/"+mockDeviceIP, strings.NewReader(body))

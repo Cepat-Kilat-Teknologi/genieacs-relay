@@ -117,7 +117,7 @@ func TestSetStaticDHCPHandler_WorkerPoolFull(t *testing.T) {
 	t.Cleanup(func() { taskWorkerPool = originalPool })
 	_, router := setupTestServer(t, pppoeMockHandler())
 	taskWorkerPool.Stop()
-	taskWorkerPool = &workerPool{queue: make(chan task, 0), wg: sync.WaitGroup{}}
+	taskWorkerPool = &workerPool{queue: make(chan task), wg: sync.WaitGroup{}}
 	body := `{"leases":[{"index":1,"mac":"AA:BB:CC:DD:EE:FF","ip":"10.0.0.1"}]}`
 	req := httptest.NewRequest(http.MethodPut,
 		"/api/v1/genieacs/static-dhcp/"+mockDeviceIP, strings.NewReader(body))

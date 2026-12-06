@@ -130,7 +130,7 @@ func TestSetNTPHandler_WorkerPoolFull(t *testing.T) {
 	t.Cleanup(func() { taskWorkerPool = originalPool })
 	_, router := setupTestServer(t, pppoeMockHandler())
 	taskWorkerPool.Stop()
-	taskWorkerPool = &workerPool{queue: make(chan task, 0), wg: sync.WaitGroup{}}
+	taskWorkerPool = &workerPool{queue: make(chan task), wg: sync.WaitGroup{}}
 
 	req := httptest.NewRequest(http.MethodPut,
 		"/api/v1/genieacs/ntp/"+mockDeviceIP, strings.NewReader(`{"timezone":"UTC"}`))
@@ -217,7 +217,7 @@ func TestSetAdminPasswordHandler_WorkerPoolFull(t *testing.T) {
 	t.Cleanup(func() { taskWorkerPool = originalPool })
 	_, router := setupTestServer(t, pppoeMockHandler())
 	taskWorkerPool.Stop()
-	taskWorkerPool = &workerPool{queue: make(chan task, 0), wg: sync.WaitGroup{}}
+	taskWorkerPool = &workerPool{queue: make(chan task), wg: sync.WaitGroup{}}
 
 	req := httptest.NewRequest(http.MethodPut,
 		"/api/v1/genieacs/admin-password/"+mockDeviceIP, strings.NewReader(`{"password":"x"}`))
