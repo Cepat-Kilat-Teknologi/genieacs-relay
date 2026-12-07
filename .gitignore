@@ -57,3 +57,6 @@ graphify-out/
 
 # Binary built from cmd/healthcheck for the container health probe
 /healthcheck
+.claude/HANDOFF.md
+.claude/tasks/
+.claude/settings.local.json
