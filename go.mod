@@ -3,7 +3,7 @@ module github.com/Cepat-Kilat-Teknologi/genieacs-relay
 go 1.26.11
 
 require (
-	github.com/getsentry/sentry-go v0.50.0
+	github.com/getsentry/sentry-go v0.50.1
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/prometheus/client_golang v1.25.0
 	github.com/riandyrn/otelchi v0.12.3
