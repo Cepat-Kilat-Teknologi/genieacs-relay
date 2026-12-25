@@ -8,6 +8,8 @@ All notable changes to genieacs-relay are documented in this file. The format is
 
 ### Security
 
+- **Go 1.26.12 and `golang.org/x/net` 0.64.0**, fixing GO-2026-7052 and the
+  standard library issues in Go 1.26.11. The build image is pinned by digest.
 - **Client IP no longer taken from a client-supplied X-Real-IP** -- the rate
   limiter, the API-key brute-force lockout, audit events and request logs all
   trusted `X-Real-IP` from any caller, so a client could reset its rate limit
